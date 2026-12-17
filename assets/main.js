@@ -192,7 +192,9 @@
     if (!hasSelected || allSelected) document.querySelector(".seg").hidden = true;
     setFilter(hasSelected && !allSelected ? "selected" : "all");
     var hasEqual = pubs.some(function (p) { return (p.authors || []).some(function (a) { return /\*$/.test(a); }); });
-    $("eq-note").hidden = !hasEqual;
+    $("pub-legend").hidden = !hasEqual;
+    // hide the whole toolbar when it has nothing to show
+    $("pub-toolbar").hidden = document.querySelector(".seg").hidden && !hasEqual;
 
     $("pub-list").addEventListener("click", function (e) {
       var t = e.target;
