@@ -133,20 +133,29 @@
 
   /* --- publications --- */
   var me = (P.authorName || P.name || "").toLowerCase();
+  var people = S.coauthors || {};       // name -> homepage
   function authors(list) {
     return (list || []).map(function (a) {
-      var bare = a.replace(/[*†‡]+$/, "").trim().toLowerCase();
-      return bare === me ? '<span class="me">' + esc(a) + "</span>" : esc(a);
+      var mark = (a.match(/[*†‡]+$/) || [""])[0];
+      var bare = a.slice(0, a.length - mark.length).trim();
+      if (bare.toLowerCase() === me) return '<span class="me">' + esc(bare) + "</span>" + esc(mark);
+      var url = people[bare];
+      return (url ? '<a class="coauthor" href="' + esc(url) + '"' + extAttrs(url) + ">" + esc(bare) + "</a>" : esc(bare)) + esc(mark);
     }).join(", ");
   }
   function pubItem(p, idx) {
+    var LINK_ICON = { arxiv: "fa-solid fa-file-lines", paper: "fa-solid fa-file-lines", pdf: "fa-solid fa-file-pdf",
+                      "project page": "fa-solid fa-globe", project: "fa-solid fa-globe", code: "fa-brands fa-github", video: "fa-solid fa-play" };
     var links = Object.keys(p.links || {}).map(function (k) {
-      return '<a href="' + esc(p.links[k]) + '"' + extAttrs(p.links[k]) + ">" + esc(k) + "</a>";
+      var ic = LINK_ICON[k.toLowerCase()];
+      return '<a href="' + esc(p.links[k]) + '"' + extAttrs(p.links[k]) + ">" + (ic ? '<i class="' + ic + '" aria-hidden="true"></i>' : "") + esc(k) + "</a>";
     });
     if (p.bibtex) links.push('<button type="button" class="bib-toggle" aria-expanded="false" aria-controls="bib-' + idx + '">BibTeX</button>');
     var first = (p.links && (p.links.Paper || p.links.arXiv || p.links.Project)) || "";
     return '<li class="pub">' +
-      '<div class="pub__thumb">' + (p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy" />' : placeholder(p.title)) + "</div>" +
+      (p.image
+        ? '<button type="button" class="thumb pub__thumb" data-full="' + esc(p.image) + '" aria-label="Enlarge figure"><img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || "") + '" loading="lazy" /></button>'
+        : '<div class="pub__ph">' + placeholder(p.title) + "</div>") +
       "<div>" +
         (p.venueTag ? '<span class="badge' + (p.highlight ? " hl" : "") + '">' + esc(p.venueTag) + "</span>" : "") +
         '<h3 class="pub__title">' + (first ? '<a href="' + esc(first) + '"' + extAttrs(first) + ">" + esc(p.title) + "</a>" : esc(p.title)) + "</h3>" +
@@ -178,8 +187,12 @@
       renderPubs(f);
     };
     tabs.forEach(function (b) { b.addEventListener("click", function () { setFilter(b.dataset.filter); }); });
-    if (!hasSelected) document.querySelector(".seg").hidden = true;
-    setFilter(hasSelected ? "selected" : "all");
+    var allSelected = pubs.every(function (p) { return p.selected; });
+    // the Selected/All switch only makes sense when some papers are not selected
+    if (!hasSelected || allSelected) document.querySelector(".seg").hidden = true;
+    setFilter(hasSelected && !allSelected ? "selected" : "all");
+    var hasEqual = pubs.some(function (p) { return (p.authors || []).some(function (a) { return /\*$/.test(a); }); });
+    $("eq-note").hidden = !hasEqual;
 
     $("pub-list").addEventListener("click", function (e) {
       var t = e.target;

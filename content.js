@@ -18,9 +18,9 @@ window.SITE = {
     links: [
       // icon: Font Awesome 클래스 (https://fontawesome.com/icons 에서 검색)
       { label: "Email: seunggyu.kim@skku.edu", href: "mailto:seunggyu.kim@skku.edu", icon: "fa-solid fa-envelope" },
+      { label: "Google Scholar", href: "https://scholar.google.com/citations?hl=ko&user=RpSKgoEAAAAJ", icon: "fa-brands fa-google-scholar" },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/seung-gyu-kim-02aa722b1/", icon: "fa-brands fa-linkedin-in" }
       // 생기면 추가:
-      // { label: "Google Scholar", href: "https://scholar.google.com/citations?user=...", icon: "fa-solid fa-graduation-cap" },
       // { label: "GitHub",         href: "https://github.com/...",                     icon: "fa-brands fa-github" },
       // { label: "CV",             href: "files/cv.pdf",                               icon: "fa-solid fa-file-lines" }
     ]
@@ -76,23 +76,39 @@ window.SITE = {
     }
   ],
 
-  // 논문이 생기면 아래 형식으로 추가하세요. 비어 있으면 "Coming soon" 안내가 보입니다.
-  // selected: true → 기본 "Selected" 탭에 표시 / highlight: true → 학회 배지 강조
+  // 논문 목록 (최신순). venueTag는 학회명 대신 "Preprint"로 둡니다.
+  // selected: true → 기본 "Selected" 탭에 표시 / image: 썸네일 (클릭하면 크게 보기)
+  // 저자 이름 뒤에 * 를 붙이면 equal contribution 표시가 됩니다.
   publications: [
-    // {
-    //   title: "Paper Title",
-    //   authors: ["Seunggyu Kim", "Coauthor", "Sungeun Hong"],
-    //   venue: "Conference on ... (VENUE)",
-    //   venueTag: "VENUE 2027",
-    //   year: 2027,
-    //   selected: true,
-    //   highlight: true,
-    //   image: "images/paper1.png",
-    //   tldr: "One-sentence summary.",
-    //   links: { Paper: "https://...", Code: "https://..." },
-    //   bibtex: "@inproceedings{...}"
-    // }
+    {
+      title: "Revisiting Compact Streaming Video Memory: Preserving Both Past and Present",
+      authors: ["Hongyeob Kim", "Seunggyu Kim", "Suyeon Hwang", "Tae-Hyun Oh", "Sungeun Hong"],
+      venue: "arXiv preprint",
+      venueTag: "Preprint",
+      year: 2026,
+      selected: true,
+      image: "https://aim-skku.github.io/StreamLoG/assets/figure-3.webp",
+      imageAlt: "StreamLoG architecture",
+      links: { arXiv: "https://arxiv.org/abs/2611.38573", "Project Page": "https://aim-skku.github.io/StreamLoG/" }
+    },
+    {
+      title: "ProLA: Proprioception-Aware Low-Rank Adaptation for Vision-Language-Action Models",
+      authors: ["Josep Marques", "Aecheon Jung", "Woohyeok Bang", "Soyun Choi", "Seunggyu Kim", "Taekyung Kim", "Sunwoo Lee", "Sungeun Hong"],
+      venue: "arXiv preprint",
+      venueTag: "Preprint",
+      year: 2026,
+      selected: true,
+      image: "https://aim-skku.github.io/ProLA/static/images/figure5.png",
+      imageAlt: "ProLA architecture",
+      links: { arXiv: "https://arxiv.org/abs/2612.01526", "Project Page": "https://aim-skku.github.io/ProLA/" }
+    }
   ],
+
+  // 공저자 홈페이지: 여기 적힌 이름은 논문 목록에서 자동으로 링크됩니다.
+  coauthors: {
+    "Hongyeob Kim": "https://redleaf-kim.github.io/",
+    "Sungeun Hong": "https://www.csehong.com/"
+  },
 
   footer: "© 2026 Seunggyu Kim"
 };

@@ -62,16 +62,6 @@
         <button class="more" id="news-more" type="button" hidden></button>
       </section>
 
-      <section class="sec" id="education" data-label="Education">
-        <h2 class="sec__title"><span class="num"></span>Education</h2>
-        <ul class="entries" id="education-list"></ul>
-      </section>
-
-      <section class="sec" id="projects" data-label="Projects">
-        <h2 class="sec__title"><span class="num"></span>Projects</h2>
-        <ul class="entries" id="project-list"></ul>
-      </section>
-
       <section class="sec" id="publications" data-label="Publications">
         <h2 class="sec__title"><span class="num"></span>Publications</h2>
         <div class="pub-toolbar" id="pub-toolbar">
@@ -79,10 +69,21 @@
             <button role="tab" data-filter="selected" aria-selected="true">Selected</button>
             <button role="tab" data-filter="all" aria-selected="false">All</button>
           </div>
-          <p class="mini legend"><span class="me-mark">Name</span> = me &nbsp;·&nbsp; * equal contribution</p>
+          <p class="mini legend" id="pub-legend"><span class="me-mark">Name</span> = me<span id="eq-note" hidden> &nbsp;·&nbsp; * equal contribution</span></p>
         </div>
         <ol class="pubs" id="pub-list"></ol>
       </section>
+
+      <section class="sec" id="projects" data-label="Projects">
+        <h2 class="sec__title"><span class="num"></span>Projects</h2>
+        <ul class="entries" id="project-list"></ul>
+      </section>
+
+      <section class="sec" id="education" data-label="Education">
+        <h2 class="sec__title"><span class="num"></span>Education</h2>
+        <ul class="entries" id="education-list"></ul>
+      </section>
+
     </main>
 
     <footer class="footer">

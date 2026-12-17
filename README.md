@@ -35,7 +35,8 @@ files/              cv.pdf 등
 - **프로필 사진**: `images/profile.jpg` 넣고 `content.js`의 `photo: "images/profile.jpg"`
 - **프로젝트 썸네일**: `image: "images/xxx.png"` (클릭하면 크게 보기)
 - **논문 썸네일**: `image: "images/paper1.png"` (비워두면 제목 기반으로 자동 패턴 생성)
-- **Selected 탭**: 대표 논문에 `selected: true`
+- **Selected 탭**: 일부 논문만 `selected: true`이면 Selected/All 전환 버튼이 생깁니다 (전부 selected면 버튼 숨김)
+- **공저자 링크**: `content.js`의 `coauthors`에 "이름": "홈페이지" 추가 → 모든 논문에서 자동 링크
 - **배지 강조**: 탑 학회 논문에 `highlight: true`
 - **섹션 숨기기**: `projects` 또는 `honors` 배열을 비우면 섹션이 자동으로 사라지고 번호가 다시 매겨집니다
 - **강조색**: `assets/style.css` 상단 `--accent`, `--accent-deep`
